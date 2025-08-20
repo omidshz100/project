@@ -41,13 +41,12 @@ class N8nService {
   };
 
   constructor() {
-    // Replace these with your actual n8n webhook URLs
-    this.baseUrl = 'https://your-n8n-instance.com/webhook';
+    // Updated to use your ngrok webhook URL for all events
     this.webhookUrls = {
-      orderPlaced: `${this.baseUrl}/order-placed`,
-      inventoryUpdate: `${this.baseUrl}/inventory-update`,
-      customerSignup: `${this.baseUrl}/customer-signup`,
-      cartAbandoned: `${this.baseUrl}/cart-abandoned`
+      orderPlaced: 'https://omidshz100business.app.n8n.cloud/webhook-test/webhook-test/webhook-test/d8344d09-6b20-4ca0-b756-8e4783acc3ef/order-placed',
+      inventoryUpdate: 'https://omidshz100business.app.n8n.cloud/webhook-test/webhook-test/webhook-test/d8344d09-6b20-4ca0-b756-8e4783acc3ef/inventory-update',
+      customerSignup: 'https://omidshz100business.app.n8n.cloud/webhook-test/webhook-test/webhook-test/d8344d09-6b20-4ca0-b756-8e4783acc3ef/customer-signup',
+      cartAbandoned: 'https://omidshz100business.app.n8n.cloud/webhook-test/webhook-test/webhook-test/d8344d09-6b20-4ca0-b756-8e4783acc3ef/cart-abandoned'
     };
   }
 

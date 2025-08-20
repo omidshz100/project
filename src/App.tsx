@@ -1,4 +1,6 @@
 import React, { useState, useMemo } from 'react';
+import N8nTestButton from './N8nTestButton';
+import { CheckoutModal } from './components/CheckoutModal';
 import { Header } from './components/Header';
 import { ProductCard } from './components/ProductCard';
 import { Cart } from './components/Cart';
@@ -12,6 +14,7 @@ function App() {
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<'all' | 'fruits' | 'vegetables'>('all');
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [customerEmail, setCustomerEmail] = useState<string>('');
 
@@ -76,7 +79,6 @@ function App() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Header cartItems={cartItems} onCartClick={() => setIsCartOpen(true)} />
-      
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-green-600 to-green-700 text-white py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -103,7 +105,6 @@ function App() {
           selectedCategory={selectedCategory}
           onCategoryChange={setSelectedCategory}
         />
-        
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
           {filteredProducts.map(product => (
             <ProductCard
@@ -117,14 +118,30 @@ function App() {
         </div>
       </main>
 
+
       <Cart
         isOpen={isCartOpen}
         onClose={() => setIsCartOpen(false)}
         cartItems={cartItems}
         onUpdateQuantity={handleUpdateCartQuantity}
         onRemoveItem={handleRemoveFromCart}
-        onOrderComplete={handleOrderComplete}
+        onOrderComplete={() => {
+          setIsCartOpen(false);
+          setIsCheckoutOpen(true);
+        }}
       />
+
+      <CheckoutModal
+        isOpen={isCheckoutOpen}
+        onClose={() => setIsCheckoutOpen(false)}
+        cartItems={cartItems}
+        onOrderComplete={() => {
+          setIsCheckoutOpen(false);
+          handleOrderComplete();
+        }}
+      />
+
+      <N8nTestButton />
     </div>
   );
 }
